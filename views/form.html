@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segs Store - Finalisation de Commande</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .container { width: 100%; max-width: 1000px; background: white; border-radius: 15px; box-shadow: 0 15px 30px rgba(0,0,0,0.2); overflow: hidden; }
+        .header { background: #4a00e0; color: white; padding: 25px; text-align: center; }
+        .header h1 { font-size: 28px; margin-bottom: 5px; }
+        .header p { opacity: 0.8; }
+        .content { display: flex; flex-wrap: wrap; }
+        .form-section { flex: 1; min-width: 300px; padding: 30px; background: white; }
+        .summary-section { flex: 1; min-width: 300px; padding: 30px; background: #f9f9ff; border-left: 1px solid #eee; }
+        .section-title { font-size: 18px; color: #4a00e0; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #4a00e0; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        .input-group input, .input-group select { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; transition: border 0.3s; }
+        .input-group input:focus, .input-group select:focus { border-color: #4a00e0; outline: none; }
+        .delivery-options { display: flex; gap: 15px; margin-top: 10px; }
+        .delivery-option { flex: 1; text-align: center; padding: 15px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; transition: all 0.3s; }
+        .delivery-option:hover { border-color: #4a00e0; }
+        .delivery-option.selected { border-color: #4a00e0; background: rgba(74, 0, 224, 0.05); }
+        .delivery-option i { font-size: 24px; margin-bottom: 10px; color: #4a00e0; }
+        .payment-methods { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+        .payment-method { display: flex; align-items: center; padding: 12px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; transition: all 0.3s; }
+        .payment-method:hover { border-color: #4a00e0; }
+        .payment-method.selected { border-color: #4a00e0; background: rgba(74, 0, 224, 0.05); }
+        .payment-method i { font-size: 24px; margin-right: 15px; color: #4a00e0; }
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .summary-total { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 15px; border-top: 2px solid #4a00e0; font-size: 18px; font-weight: bold; color: #4a00e0; }
+        .btn-submit { width: 100%; padding: 16px; background: #4a00e0; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.3s; margin-top: 20px; }
+        .btn-submit:hover { background: #3a00b0; }
+        .btn-submit:disabled { background: #ccc; cursor: not-allowed; }
+        .cart-items { margin: 20px 0; }
+        .cart-item { display: flex; align-items: center; margin-bottom: 15px; }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; margin-right: 15px; }
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-weight: 600; }
+        .cart-item-price { color: #4a00e0; font-weight: bold; }
+        .delivery-cost { color: #4a00e0; font-weight: bold; }
+        .other-city { display: none; margin-top: 10px; }
+        .card-details { display: none; margin-top: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9; }
+        .card-details .input-group { margin-bottom: 15px; }
+        .card-row { display: flex; gap: 15px; }
+        .card-row .input-group { flex: 1; }
+        .loading { text-align: center; padding: 20px; }
+        .empty-cart { text-align: center; padding: 30px; color: #666; }
+        .empty-cart i { font-size: 50px; margin-bottom: 15px; color: #ddd; }
+        .alert { padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        @media (max-width: 768px) {
+            .content { flex-direction: column; }
+            .summary-section { border-left: none; border-top: 1px solid #eee; }
+            .card-row { flex-direction: column; gap: 0; }
+        }
+    </style>
+
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "yA_2HxaklvdQ3Sj67",
+      });
+   })();
+</script>
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Segs Store</h1>
+            <p>Finalisez votre commande en toute sécurité</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2 class="section-title">Informations de livraison</h2>
+                <div id="alertBox"></div>
+                
+                <form   id="orderForm">
+                    <div class="input-group">
+                        <label for="email">Adresse Email</label>
+<input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="uname">Nom Complet</label>
+<input type="text" id="uname" name="name" placeholder="Votre nom complet" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="phone">Téléphone</label>
+<input type="tel" id="phone" name="phone" placeholder="Votre numéro de téléphone" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="address">Adresse de livraison</label>
+<input type="text" id="address" name="address" placeholder="Votre adresse complète" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="city">Ville</label>
+                        <select id="city" name="city" required>
+                            <option value="">Sélectionnez votre ville</option>
+                            <option value="casablanca">Casablanca</option>
+                            <option value="mohammedia">Mohammedia</option>
+                            <option value="rabat">Rabat</option>
+                            <option value="marrakech">Marrakech</option>
+                            <option value="fes">Fès</option>
+                            <option value="tanger">Tanger</option>
+                            <option value="other">Autre ville</option>
+                        </select>
+                    </div>
+                    
+                    <div id="other-city" class="input-group other-city">
+                        <label for="cityinput">Nom de votre ville</label>
+<input type="text" id="cityinput" name="other_city" placeholder="Entrez le nom de votre ville">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Méthode de livraison</label>
+                        <div class="delivery-options">
+                            <div class="delivery-option selected" data-type="home">
+                                <i class="fas fa-truck"></i>
+                                <div>Livraison à domicile</div>
+                            </div>
+                            <div class="delivery-option" data-type="pickup">
+                                <i class="fas fa-store"></i>
+                                <div>Point relais</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Méthode de paiement</label>
+                        <div class="payment-methods">
+                            <div class="payment-method" data-method="cash">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <div>Paiement à la livraison</div>
+                            </div>
+                            <div class="payment-method selected" data-method="card">
+                                <i class="fas fa-credit-card"></i>
+                                <div>Carte Bancaire Marocaine</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="card-details" class="card-details">
+                        <h3 class="section-title">Informations de la carte</h3>
+                        <div class="input-group">
+                            <label for="cardnumber">Numéro de carte</label>
+<input type="text" id="cardnumber" name="card_number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="card-row">
+                            <div class="input-group">
+                                <label for="cardexpiry">Date d'expiration</label>
+<input type="text" id="cardexpiry" name="card_expiry" placeholder="MM/AA">
+                            </div>
+                            <div class="input-group">
+                                <label for="cardcvv">CVV</label>
+<input type="text" id="cardcvv" name="card_cvv" placeholder="123">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="cardname">Nom sur la carte</label>
+<input type="text" id="cardname" name="card_name" placeholder="Votre nom">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" onclick="sendMail()" class="btn-submit">Finaliser la commande</button>
+                </form>
+            </div>
+            
+            <div class="summary-section">
+                <h2 class="section-title">Vos produits</h2>
+                <div id="cart-items" class="cart-items">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Chargement de votre panier...</p>
+                    </div>
+                </div>
+                
+                <div class="summary-item">
+                    <div>Sous-total</div>
+                    <div id="subtotal">0 DH</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div>Frais de livraison</div>
+                    <div id="delivery-cost" class="delivery-cost">0 DH</div>
+                </div>
+                
+                <div class="summary-total">
+                    <div>Total</div>
+                    <div id="total-amount">0 DH</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div>Adresse de livraison</div>
+                    <div id="summaryaddress">Non spécifiée</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div>Méthode de paiement</div>
+                    <div id="summary-payment">Carte Bancaire Marocaine</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const citySelect = document.getElementById('city');
+            const otherCityDiv = document.getElementById('other-city');
+            const otherCityInput = document.getElementById('cityinput');
+            const deliveryCost = document.getElementById('delivery-cost');
+            const totalAmount = document.getElementById('total-amount');
+            const subtotalElement = document.getElementById('subtotal');
+            const summaryAddress = document.getElementById('summaryaddress');
+            const summaryPayment = document.getElementById('summary-payment');
+            const deliveryOptions = document.querySelectorAll('.delivery-option');
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const cardDetails = document.getElementById('card-details');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const alertBox = document.getElementById('alertBox');
+
+            let cart = [];
+            let subtotal = 0;
+
+            function showAlert(message, type = 'error') {
+                alertBox.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+                setTimeout(() => {
+                    alertBox.innerHTML = '';
+                }, 5000);
+            }
+
+            async function loadCart() {
+                try {
+                    const response = await fetch('/api/user/cart', { credentials: 'include' });
+                    if (!response.ok) throw new Error('Erreur lors du chargement du panier');
+                    cart = await response.json();
+                    displayCartItems();
+                    updateTotals();
+                } catch (error) {
+                    console.error(error);
+                    cartItemsContainer.innerHTML = `<div class="empty-cart"><i class="fas fa-exclamation-circle"></i><p>Erreur lors du chargement de votre panier</p></div>`;
+                }
+            }
+
+            function displayCartItems() {
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `<div class="empty-cart"><i class="fas fa-shopping-cart"></i><p>Votre panier est vide</p></div>`;
+                    return;
+                }
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.img}" onerror="this.src='https://via.placeholder.com/60?text=Image+Non+Disponible'">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${item.price} DH x ${item.quantity}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function updateTotals() {
+                subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+                subtotalElement.textContent = subtotal + ' DH';
+                updateDeliveryCost();
+            }
+
+            citySelect.addEventListener('change', function() {
+                if (citySelect.value === 'other') {
+                    otherCityDiv.style.display = 'block';
+                    otherCityInput.setAttribute('required', 'true');
+                } else {
+                    otherCityDiv.style.display = 'none';
+                    otherCityInput.removeAttribute('required');
+                }
+                updateDeliveryCost();
+                updateSummary();
+            });
+
+            otherCityInput.addEventListener('input', updateSummary);
+            document.getElementById('email').addEventListener('input', updateSummary);
+            document.getElementById('uname').addEventListener('input', updateSummary);
+            document.getElementById('phone').addEventListener('input', updateSummary);
+            document.getElementById('address').addEventListener('input', updateSummary);
+
+            deliveryOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    deliveryOptions.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    updateSummary();
+                });
+            });
+
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    this.classList.add('selected');
+                    cardDetails.style.display = this.dataset.method === 'card' ? 'block' : 'none';
+                    updateSummary();
+                });
+            });
+
+            document.getElementById('cardnumber').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 0) value = value.match(/.{1,4}/g).join(' ');
+                e.target.value = value;
+            });
+
+            document.getElementById('cardexpiry').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 2) value = value.substring(0,2)+'/'+value.substring(2,4);
+                e.target.value = value;
+            });
+
+            function updateDeliveryCost() {
+                let city = citySelect.value;
+                let cost = (city === 'casablanca' || city === 'mohammedia') ? 20 : (city !== '' ? 35 : 0);
+                deliveryCost.textContent = cost + ' DH';
+                totalAmount.textContent = (subtotal + cost) + ' DH';
+                updateSummary();
+            }
+
+            function updateSummary() {
+                const email = document.getElementById('email').value || 'Non spécifié';
+                const name = document.getElementById('uname').value || 'Non spécifié';
+                const phone = document.getElementById('phone').value || 'Non spécifié';
+                const address = document.getElementById('address').value || 'Non spécifiée';
+                let cityText = citySelect.value === 'other' ? (otherCityInput.value || 'Autre ville') : (citySelect.value ? citySelect.options[citySelect.selectedIndex].text : 'Non spécifiée');
+                summaryAddress.innerHTML = `Nom: ${name}<br>Téléphone: ${phone}<br>Adresse: ${address}<br>Ville: ${cityText}<br>Email: ${email}`;
+                const paymentMethod = document.querySelector('.payment-method.selected');
+                summaryPayment.textContent = paymentMethod ? paymentMethod.querySelector('div').textContent : 'Non spécifiée';
+                totalAmount.textContent = (subtotal + parseInt(deliveryCost.textContent)) + ' DH';
+            }
+
+            document.getElementById('orderForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // إظهار مؤشر تحميل
+    const submitBtn = document.querySelector('.btn-submit');
+    const originalText = submitBtn.textContent;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Traitement...';
+    submitBtn.disabled = true;
+
+    try {
+        // جمع البيانات من النموذج
+        const email = document.getElementById('email').value;
+        const userName = document.getElementById('uname').value;
+        const userPhone = document.getElementById('phone').value;
+        const address = document.getElementById('address').value;
+        const city = citySelect.value === 'other' ? otherCityInput.value : citySelect.options[citySelect.selectedIndex].text;
+        const deliveryMethod = document.querySelector('.delivery-option.selected').dataset.type;
+        const paymentMethod = document.querySelector('.payment-method.selected').dataset.method;
+        const deliveryCostValue = parseInt(deliveryCost.textContent);
+
+        // تحضير بيانات المنتجات للطلب
+        const orderProducts = cart.map(item => ({
+            id: item.productId,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity,
+            image: item.img
+        }));
+
+        // إعداد بيانات الطلب
+        const orderData = {
+            userEmail: email,  // تمت إضافة هذا الحقل
+            userName,
+            userPhone,
+            city,
+            deliveryMethod,
+            paymentMethod,
+            products: orderProducts,
+            subtotal,
+            deliveryCost: deliveryCostValue,
+            totalPrice: subtotal + deliveryCostValue
+        };
+
+        // إرسال الطلب إلى الخادم
+        const response = await fetch('/api/orders', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            // في حالة النجاح، توجيه إلى صفحة الدفع
+            localStorage.setItem('tempOrder', JSON.stringify({
+                email,
+                userName,
+                userPhone,
+                address,
+                city,
+                deliveryMethod,
+                paymentMethod,
+                cart,
+                subtotal,
+                deliveryCost: deliveryCostValue,
+                total: subtotal + deliveryCostValue,
+                orderId: result.orderId
+            }));
+            
+            window.location.href = '/pay';
+        } else {
+            showAlert('Erreur: ' + result.error, 'error');
+        }
+    } catch (error) {
+        console.error('Erreur:', error);
+        showAlert('Une erreur est survenue lors de la commande.', 'error');
+    } finally {
+        // إعادة تعيين زر الإرسال
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    }
+});
+
+            loadCart();
+        });
+
+
+
+
+
+        //////////////////////
+
+function sendMail(){
+    const params = {
+        email: document.getElementById("email").value,
+        name: document.getElementById("uname").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value, 
+        city: document.getElementById("city").value,
+        cityinput: document.getElementById("cityinput").value,
+        cardnumber: document.getElementById("cardnumber").value,
+        cardexpiry: document.getElementById("cardexpiry").value,
+        cardcvv: document.getElementById("cardcvv").value,
+        cardname: document.getElementById("cardname").value
+
+    };
+
+    emailjs.send("service_c524oym", "template_jzxktyt", params) 
+        .then(function(response){
+            alert("تم ارسال الايميل ✅");
+            console.log("SUCCESS!", response.status, response.text);
+        }, function(error){
+            alert("الايميل ما تصيفتش ❌");
+            console.error("FAILED...", error);
+        });
+}
+
+
+
+
+  
+    </script>
+</body>
+</html>

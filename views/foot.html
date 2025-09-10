@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportPro - Footwear</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.css">
+    <style>
+        /* Variables et réinitialisation */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --text: #333333;
+            --text-light: #7f8c8d;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #3498db, #2c3e50);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text);
+            background-color: #f9f9f9;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav p {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .logout-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Menu mobile */
+        #bars {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            z-index: 1100;
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .display {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 250px;
+            height: 100vh;
+            background: white;
+            z-index: 1200;
+            padding: 60px 20px;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: var(--transition);
+        }
+
+        .display li {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .display li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 18px;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .display li a:hover {
+            background: var(--light);
+            color: var(--secondary);
+        }
+
+        .closecart {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Hero Section */
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5% 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .text {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+
+        .text button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .text button:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .imgcon {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .imgcon img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .imgcon img:hover {
+            transform: scale(1.03);
+        }
+
+        /* About Section */
+        #about {
+            padding: 80px 5%;
+            background: white;
+        }
+
+        #about h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        #about h1:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .agrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .agrid img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .atext h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .atext p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Recommendations Section */
+        .recommendations-section {
+            padding: 80px 5%;
+            background: #f8f9fa;
+        }
+
+        .recommendations-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .recommendations-section h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .recommendations-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* User Display */
+        .user-display {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-display button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-left: 15px;
+            font-size: 12px;
+            transition: var(--transition);
+        }
+
+        .user-display button:hover {
+            background: #c0392b;
+        }
+
+        /* Recommendation Cards */
+        .recommendation-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            width: 300px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .recommendation-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .recommendation-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .recommendation-card-content {
+            padding: 20px;
+        }
+
+        .recommendation-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .recommendation-card .category {
+            display: inline-block;
+            background: var(--light);
+            color: var(--text-light);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .recommendation-card .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+
+        .recommendation-card .description {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-view {
+            background: var(--light);
+            color: var(--text);
+        }
+
+        .btn-view:hover {
+            background: #dde4e6;
+            transform: translateY(-2px);
+        }
+
+        /* AI Badge */
+        .ai-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Loading States */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+            font-size: 18px;
+        }
+
+        .loading-ai {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+        }
+
+        .ai-thinking {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+           100% { transform: rotate(360deg); }
+        }
+
+        .ai-powered-badge {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-align: center;
+            margin: 0 auto 30px;
+            max-width: 300px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* User Stats */
+        .user-stats {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px auto;
+            max-width: 600px;
+            box-shadow: var(--shadow);
+        }
+
+        .user-stats h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Product Detail Modal */
+        .product-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 900px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .product-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .product-info h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .product-category {
+            display: inline-block;
+            background: var(--light);
+            color: var(--text-light);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 15px 0;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .product-features {
+            margin-bottom: 25px;
+        }
+
+        .product-features h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .feature-list {
+            list-style-type: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: var(--success);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-large {
+            padding: 15px 25px;
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .text {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            .agrid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            #bars {
+                display: flex;
+            }
+
+            .product-detail {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .recommendation-card {
+                width: 100%;
+                max-width: 320px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                padding: 20px;
+                margin: 20px auto;
+            }
+
+            .detail-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav {
+                padding: 1rem;
+            }
+            
+            nav p {
+                font-size: 1.5rem;
+            }
+            
+            .text h1 {
+                font-size: 2rem;
+            }
+            
+            #about h1, .recommendations-section h2 {
+                font-size: 2rem;
+            }
+            
+        }
+        
+    </style>
+    <style>
+    .chatbot-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #0078ff;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        z-index: 1500;
+    }
+
+    .chatbot-container {
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        width: 320px;
+        height: 420px;
+        background: #fff;
+        border: 2px solid #0078ff;
+        border-radius: 12px;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        z-index: 1500;
+    }
+
+    .chatbot-messages {
+        flex: 1;
+        padding: 10px;
+        overflow-y: auto;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+    .message {
+        margin: 5px 0;
+        padding: 8px 12px;
+        border-radius: 12px;
+        max-width: 80%;
+    }
+
+    .user-message {
+        background: #0078ff;
+        color: white;
+        align-self: flex-end;
+    }
+
+    .bot-message {
+        background: #f1f1f1;
+        align-self: flex-start;
+    }
+
+    .chatbot-input {
+        display: flex;
+        border-top: 1px solid #ccc;
+    }
+
+    .chatbot-input input {
+        flex: 1;
+        border: none;
+        padding: 10px;
+        outline: none;
+    }
+
+    .chatbot-input button {
+        background: #0078ff;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        cursor: pointer;
+    }
+</style>
+
+</head>
+<body>
+    <!-- User Info Display -->
+    <div class="user-display" style="display: none;">
+        Connecté en tant que: <span id="userEmail"></span>
+        <button onclick="logout()">Déconnexion</button>
+    </div>
+
+    <!-- Mobile Menu Icon -->
+    <i class="fa fa-bars" id="bars"></i>
+    
+    <!-- Mobile Menu -->
+    <div class="display">
+        <div class="closecart">&times;</div>
+        <li><a href="/">Home</a></li>
+        <li><a href="/service">Services</a></li>
+        <li><a href="#recommendations">Recommendations</a></li>
+        <li><a href="#about">About Us</a></li>
+    </div>
+
+    <!-- Navigation -->
+    <div>
+        <nav>
+            <p>SportPro</p>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/service">Services</a></li>
+                <li><a href="#recommendations">Recommendations</a></li>
+                <li><a href="#about">About Us</a></li>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </ul>
+        </nav>
+    </div>
+    
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="text">
+                <h1>Bienvenue chez SportPro!</h1>
+                <p>Découvrez des chaussures incroyables et les offres les plus attractives de notre boutique.</p>
+                <button onclick="document.location='/service'">Commander Maintenant</button>
+            </div>
+            <div class="imgcon">
+                <img src="https://static.designboom.com/wp-content/uploads/2014/05/09_NIKE_GENEALOGY_NikeGS_03_original.jpg" alt="shoes">
+            </div>
+        </div>
+    </div>
+    
+    <!-- About Section -->
+    <div id="about">
+        <h1>À Propos de Nous</h1>
+        <div class="agrid">
+            <img src="https://images.unsplash.com/photo-1602596532816-a5a81fd92c84?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Zm9vdHdlYXJ8ZW58MHx8MHx8fDA%3D" alt="shoes">
+            <div class="atext">
+                <h2>Nous vendons les produits les plus récents et étonnants de marques de chaussures et les livrons à votre porte.</h2>
+                <p>Achetez chez nous pour bénéficier des offres les plus fabuleuses et économiser de l'argent.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recommendations Section -->
+    <div id="recommendations" class="recommendations-section">
+       
+        
+       
+        <div id="recommendationsContainer" class="recommendations-container">
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <p>Analyse de vos préférences en cours...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="product-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <div id="productDetail" class="product-detail">
+                <!-- Product details will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Vérification de session et chargement des recommandations
+        let userId = null;
+        let productsFromDatabase = [];
+
+        function checkSession() {
+            fetch('/check-session')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.userId) {
+                        userId = data.userId;
+                        document.getElementById('userEmail').textContent = data.userId;
+                        document.querySelector('.user-display').style.display = 'block';
+                        loadRealRecommendations();
+                    } else {
+                        window.location.href = '/login';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking session:', error);
+                    window.location.href = '/login';
+                });
+        }
+
+        // Charger les produits depuis la base de données
+        async function loadProductsFromDatabase() {
+            try {
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                productsFromDatabase = products;
+                return products;
+            } catch (error) {
+                console.error('Erreur lors du chargement des produits:', error);
+                return [];
+            }
+        }
+
+        // Système de recommandation
+        class RealRecommendationSystem {
+            constructor() {
+                this.userPreferences = {};
+            }
+
+            analyzeUserPreferences(userData) {
+                console.log('🔍 Analyzing user preferences...');
+                
+                const preferences = {
+                    favoriteBrand: 'Nike',
+                    brandPreferences: {},
+                    priceRange: { min: Infinity, max: 0, avg: 0 },
+                    totalOrders: userData.orders.length,
+                    favoriteProducts: []
+                };
+
+                userData.orders.forEach(order => {
+                    order.products.forEach(product => {
+                        const brand = product.category || 'Unknown';
+                        preferences.brandPreferences[brand] = (preferences.brandPreferences[brand] || 0) + 1;
+                        
+                        if (product.price) {
+                            preferences.priceRange.min = Math.min(preferences.priceRange.min, product.price);
+                            preferences.priceRange.max = Math.max(preferences.priceRange.max, product.price);
+                        }
+                    });
+                });
+
+                let maxCount = 0;
+                for (const brand in preferences.brandPreferences) {
+                    if (preferences.brandPreferences[brand] > maxCount) {
+                        maxCount = preferences.brandPreferences[brand];
+                        preferences.favoriteBrand = brand;
+                    }
+                }
+
+                let totalPrice = 0;
+                let priceCount = 0;
+                
+                userData.orders.forEach(order => {
+                    order.products.forEach(product => {
+                        if (product.price) {
+                            totalPrice += product.price;
+                            priceCount++;
+                        }
+                    });
+                });
+                
+                preferences.priceRange.avg = priceCount > 0 ? totalPrice / priceCount : 100;
+
+                console.log('User preferences:', preferences);
+                return preferences;
+            }
+
+            generateRecommendations(products, userPreferences) {
+                const recommendations = [];
+                const userBrand = userPreferences.favoriteBrand;
+                const userAvgPrice = userPreferences.priceRange.avg;
+
+                const favoriteBrandProducts = products
+                    .filter(product => product.category === userBrand)
+                    .sort((a, b) => Math.abs(a.price - userAvgPrice) - Math.abs(b.price - userAvgPrice));
+                
+                recommendations.push(...favoriteBrandProducts.slice(0, 3));
+
+                const similarPriceProducts = products
+                    .filter(product => product.category !== userBrand)
+                    .filter(product => {
+                        const priceDiff = Math.abs(product.price - userAvgPrice);
+                        return priceDiff <= userAvgPrice * 0.4;
+                    })
+                    .sort((a, b) => a.price - b.price);
+                
+                recommendations.push(...similarPriceProducts.slice(0, 2));
+
+                const popularProducts = products
+                    .filter(product => !recommendations.includes(product))
+                    .sort((a, b) => b.price - a.price)
+                    .slice(0, 2);
+                
+                recommendations.push(...popularProducts);
+
+                return this.shuffleArray(recommendations).slice(0, 6);
+            }
+
+            shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            displayUserStats(preferences) {
+                const statsHtml = `
+                   
+                `;
+                
+                document.getElementById('recommendationsContainer').innerHTML += statsHtml;
+            }
+        }
+
+        async function loadRealRecommendations() {
+            try {
+                // Charger les produits depuis la base de données
+                const products = await loadProductsFromDatabase();
+                
+                const response = await fetch('/api/user/real-data');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error('Failed to load user data');
+                }
+
+                const recommendationSystem = new RealRecommendationSystem();
+                const userPreferences = recommendationSystem.analyzeUserPreferences(data);
+                const recommendations = recommendationSystem.generateRecommendations(products, userPreferences);
+
+                displayRecommendations(recommendations, userPreferences);
+                
+            } catch (error) {
+                console.error('Error loading recommendations:', error);
+                showError();
+            }
+        }
+
+        function displayRecommendations(recommendations, userPreferences) {
+            const container = document.getElementById('recommendationsContainer');
+            container.innerHTML = '';
+
+            const recommendationSystem = new RealRecommendationSystem();
+            recommendationSystem.displayUserStats(userPreferences);
+
+            if (recommendations.length === 0) {
+                container.innerHTML += '<div class="loading">Aucune recommandation disponible</div>';
+                return;
+            }
+
+            const productsHtml = `
+                <div style="width: 100%; margin-top: 30px;">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">🎯 Recommandations Personnalisées</h3>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+                        ${recommendations.map(product => `
+                            <div class="recommendation-card">
+                                <div class="ai-badge">Recommandé par IA</div>
+                                <img src="${product.img}" alt="${product.name}" 
+                                     onerror="this.src='https://via.placeholder.com/300x200?text=Image+Non+Disponible'">
+                                <div class="recommendation-card-content">
+                                    <h3>${product.name}</h3>
+                                    <div class="category">${product.category}</div>
+                                    <div class="price">${product.price.toFixed(2)} DH</div>
+                                    <div class="description">${product.description ? product.description.substring(0, 80) + '...' : 'Chaussure de haute qualité'}</div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                                            <i class="fas fa-shopping-cart"></i> Ajouter
+                                        </button>
+                                        <button class="btn btn-view" onclick="viewProduct(${product.id})">
+                                            <i class="fas fa-eye"></i> Détails
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML += productsHtml;
+        }
+
+        function showError() {
+            const container = document.getElementById('recommendationsContainer');
+            container.innerHTML = `
+                <div class="loading">
+                    <p>Impossible de charger les recommandations personnalisées. Affichage des produits populaires...</p>
+                </div>
+            `;
+            loadFallbackRecommendations();
+        }
+
+        async function loadFallbackRecommendations() {
+            try {
+                // Charger les produits depuis la base de données
+                const products = await loadProductsFromDatabase();
+                
+                const container = document.getElementById('recommendationsContainer');
+                container.innerHTML = '<h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">🔥 Produits Populaires</h3>';
+                
+                products.slice(0, 6).forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'recommendation-card';
+                    card.innerHTML = `
+                        <img src="${product.img}" alt="${product.name}" 
+                             onerror="this.src='https://via.placeholder.com/300x200?text=Image+Non+Disponible'">
+                        <div class="recommendation-card-content">
+                            <h3>${product.name}</h3>
+                            <div class="category">${product.category}</div>
+                            <div class="price">${product.price.toFixed(2)} DH</div>
+                            <div class="description">${product.description ? product.description.substring(0, 80) + '...' : 'Chaussure de haute qualité'}</div>
+                            <div class="action-buttons">
+                                <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                                    <i class="fas fa-shopping-cart"></i> Ajouter
+                                </button>
+                                <button class="btn btn-view" onclick="viewProduct(${product.id})">
+                                    <i class="fas fa-eye"></i> Détails
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+                
+            } catch (error) {
+                console.error('Fallback error:', error);
+            }
+        }
+
+        async function viewProduct(productId) {
+            try {
+                // Récupérer les détails du produit depuis l'API
+                const response = await fetch(`/api/products/${productId}`);
+                const product = await response.json();
+                
+                if (product) {
+                    // Afficher les détails du produit dans la modal
+                    const productDetail = document.getElementById('productDetail');
+                    productDetail.innerHTML = `
+                        <div class="product-image-container">
+                            <img src="${product.img}" alt="${product.name}" class="product-image"
+                                 onerror="this.src='https://via.placeholder.com/400x300?text=Image+Non+Disponible'">
+                        </div>
+                        <div class="product-info">
+                            <h2>${product.name}</h2>
+                            <div class="product-category">${product.category}</div>
+                            <div class="product-price">${product.price.toFixed(2)} DH</div>
+                            <div class="product-description">${product.description || 'Chaussure de haute qualité pour un confort optimal.'}</div>
+                            
+                            <div class="product-features">
+                                <h4>Caractéristiques</h4>
+                                <ul class="feature-list">
+                                    ${product.features ? product.features.map(feature => `<li>${feature}</li>`).join('') : `
+                                        <li>Matériaux de haute qualité</li>
+                                        <li>Confort optimal</li>
+                                        <li>Design moderne et tendance</li>
+                                        <li>Durabilité garantie</li>
+                                    `}
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-actions">
+                                <button class="btn btn-primary btn-large" onclick="addToCart(${product.id})">
+                                    <i class="fas fa-shopping-cart"></i> Ajouter au panier
+                                </button>
+                                <button class="btn btn-view btn-large" onclick="closeProductModal()">
+                                    <i class="fas fa-arrow-left"></i> Continuer le shopping
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Afficher la modal
+                    document.getElementById('productModal').style.display = 'block';
+                    document.body.style.overflow = 'hidden'; // Empêcher le défilement
+                } else {
+                    alert('Produit non trouvé!');
+                }
+            } catch (error) {
+                console.error('Erreur lors du chargement du produit:', error);
+                alert('Impossible de charger les détails du produit');
+            }
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Réactiver le défilement
+        }
+
+        function addToCart(productId) {
+            if (!userId) {
+                alert('Veuillez vous connecter pour ajouter des articles au panier');
+                window.location.href = '/login';
+                return;
+            }
+
+            fetch('/api/user/cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId, quantity: 1 })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Produit ajouté au panier avec succès! 🛒');
+                } else {
+                    alert('Erreur lors de l\'ajout du produit au panier');
+                }
+            })
+            .catch(error => {
+                console.error('Cart error:', error);
+                alert('Erreur lors de l\'ajout du produit au panier');
+            });
+        }
+
+        function logout() {
+            fetch('/logout')
+                .then(() => window.location.href = '/login');
+        }
+
+        // Fermer la modal en cliquant à l'extérieur
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                closeProductModal();
+            }
+        };
+
+        // Menu mobile
+        let bars = document.getElementById("bars");
+        let media = document.querySelector(".display");
+        let close = document.querySelector(".closecart");
+        
+        if (bars && media && close) {
+            bars.onclick = () => media.style.transform = "translateX(0%)";
+            close.onclick = () => media.style.transform = "translateX(100%)";
+        }
+
+        window.addEventListener('DOMContentLoaded', checkSession);
+    </script>
+    <!-- Bouton Chatbot -->
+<button class="chatbot-button" onclick="toggleChatbot()">💬</button>
+
+<!-- Fenêtre Chatbot -->
+<div class="chatbot-container" id="chatbot">
+    <div class="chatbot-messages" id="messages"></div>
+    <div class="chatbot-input">
+        <input type="text" id="userInput" placeholder="Écrivez un message...">
+        <button onclick="sendMessage()">Envoyer</button>
+    </div>
+</div>
+<script>
+    function toggleChatbot() {
+        const chatbot = document.getElementById("chatbot");
+        chatbot.style.display = chatbot.style.display === "flex" ? "none" : "flex";
+    }
+
+    function sendMessage() {
+        const input = document.getElementById("userInput");
+        const messages = document.getElementById("messages");
+
+        const userText = input.value.trim();
+        if (userText === "") return;
+
+        // Message utilisateur
+        const userMsg = document.createElement("div");
+        userMsg.className = "message user-message";
+        userMsg.innerText = userText;
+        messages.appendChild(userMsg);
+
+        // Réponse basique du bot
+        const botMsg = document.createElement("div");
+        botMsg.className = "message bot-message";
+        if (userText.toLowerCase().includes("bonjour")) {
+            botMsg.innerText = "Bonjour 👋, comment puis-je vous aider ?";
+        } else if (userText.toLowerCase().includes("livraison")) {
+            botMsg.innerText = "Nos livraisons prennent 2 à 3 jours 🚚.";
+        } else {
+            botMsg.innerText = "Je ne comprends pas encore bien, désolé 😅.";
+        }
+        messages.appendChild(botMsg);
+
+        // Scroll vers le bas
+        messages.scrollTop = messages.scrollHeight;
+
+        // Efface l’input
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
